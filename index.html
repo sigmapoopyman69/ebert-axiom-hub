@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ebert's Axiom Stash</title>
+    <style>
+        :root {
+            --space-bg: #05070a;
+            --moon-light: #f0f0f0;
+            --crater: #1a1c25;
+            --glow: rgba(255, 255, 255, 0.4);
+            --star-color: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            background-color: var(--space-bg);
+            /* CSS Starfield */
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, var(--star-color), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, var(--star-color), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0));
+            background-size: 200px 200px;
+            color: var(--moon-light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-weight: 200;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px var(--glow);
+            text-align: center;
+        }
+
+        .stash-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .axiom-button {
+            background: var(--crater);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--moon-light);
+            padding: 15px;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 50%;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.85rem;
+            font-weight: 400;
+            box-shadow: inset -4px -4px 10px rgba(0,0,0,0.8);
+        }
+
+        .axiom-button:hover {
+            background: var(--moon-light);
+            color: var(--space-bg);
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--glow);
+            z-index: 10;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .stash-container { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+            h1 { font-size: 1.5rem; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--space-bg); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Ebert's Axiom Stash</h1>
+
+    <div class="stash-container" id="stash">
+        <!-- Buttons are generated via script to keep HTML clean -->
+    </div>
+
+    <script>
+        const links = [
+            "https://storytime.goodguysav.com/", "https://read.nationalit.ru/", "https://family.nembahadurraskoti.com.np/", 
+            "https://status.xcloud.ar/", "https://grotestapelnonsens.nl", 
+            "http://national-birdshow.com", "https://registrationgorilla.com", 
+            "http://sharptutor.net", "https://powerschoolcnd.b-cdn.net/", "https://nullcode.codewave.com.np/", 
+            "http://icemail.me.uk", "https://windowpublication.com.np", "https://triangel.cl", 
+            "https://thebatesfamily.net", "https://hclub.ar", "https://nrc.hk", 
+            "https://k12edu.duckdns.org/", "http://amazonaws.com", "https://kavellewatches.com", 
+            "https://kavellewatches.com", "https://cdn.adworldlog.com/", "https://gitlab.amq.ro/", 
+            "https://promo-xddcc.shure-affiliate.com/", "https://updownyt.ytconverter.it/", "https://dev.apa89.com/", 
+            "https://null-code.codewave.com.np/", "https://recipies.dalicias.cl/", "https://dev.cyber-ag.com/", 
+            "https://purchase.halftech.com/", "https://family.jessicacadotte.com/", "https://blog.succeed.cl/", 
+            "https://wiki.wikidelia.net/", "https://jacob-clark-56.b-cdn.net/", "https://sophia-martin-59.b-cdn.net/", 
+            "https://us.grumpyoldmen.us/", "https://dev.amq.li/", "https://nirbytesaxiom-gpcfyfy.1000pizzas.com", 
+            "https://qcnlzkjrfz.desarrollos-lowcost.com", "https://subtonirbytes-doqg.docnebiolo.it", "https://ijqdgahtrw.infotechnology.com", 
+            "https://hellonirbytes-zgvu.misem.or.id", "https://nirbbytesiscool.txtmain.com", "https://subniryt.wormir.ru", 
+            "https://hosting.biec.com.np/", "https://learn.botsev.eu/", "https://documentation.7btech.com/", 
+            "https://typing.qwerty.com.ar/", "https://download.s-engine.com/", "https://learn.gls-drone-pilot.com/", 
+            "https://act.savequeechylake.org/", "https://learn.morso-si.dk/", "https://shop.soynutrimeraki.cl/", 
+            "https://app.codewave.com.np/", "https://files.copytek.cl/", "https://neverseemeagain.xenopoem.com/", 
+            "https://donotdebate.rixillo.net/", "https://lastcall.mefirstnomefirst.com/", "https://axiomnet.kulukuri-saunat.fi/", 
+            "https://estone.abckamin.ee/", "https://izzo.abckamin.ee/", "https://singleone.kulukuri-saunat.fi/", 
+            "https://sampleservice.rivettsoft.com/", "https://composite.nihonkobudo.ne/", "https://forgive.mefirstnomefirst.com/", 
+            "https://tellthevision.bradyblood.com/", "https://brisk.bisblick.org/", "https://light.revitcity.com/", 
+            "https://lowtaper.suzannesorganicssalon.com", "https://wow.aliexpress.nl/", "https://grail.allenbarnes.org/", 
+            "https://island.zoomzoomblooms.com/", "https://gravity.roseflame.com/", "https://nirbytesaxiom.ho-danone.id", 
+            "https://whowillsurvive.coopfire.com", "https://lostintheworld.impressiononeapps.com", "https://ride.missioncitydesign.com", 
+            "https://og.revs.cc", "https://hub.thingyhub.com", "https://helicoptor.excavacionsllofriu.com", 
+            "https://offthegrid.hebux.com", "https://wow.nighthoughts.com", "https://whatimeant.sunsmoke.com", 
+            "https://inthesky.himlalghimire.com", "https://3d.manicresin.com"
+        ];
+
+        const container = document.getElementById('stash');
+        
+        // Remove duplicates if any
+        const uniqueLinks = [...new Set(links)];
+
+        uniqueLinks.forEach((link, index) => {
+            const a = document.createElement('a');
+            a.href = link;
+            a.target = "_blank";
+            a.className = "axiom-button";
+            a.innerText = "Axiom " + (index + 1);
+            container.appendChild(a);
+        });
+    </script>
+
+</body>
+</html>
